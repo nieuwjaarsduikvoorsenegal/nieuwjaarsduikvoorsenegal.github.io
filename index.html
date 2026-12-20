@@ -100,7 +100,7 @@ footer{padding:0 22px 26px;font-size:13px;color:var(--grijs)}
 
       <h2>3. Bedrag</h2>
       <div class="bedrag"><span>€</span><input type="number" id="bedrag" inputmode="decimal" min="1" step="1" value="15" aria-label="Bedrag in euro"></div>
-      <p class="hint" id="bedraghint">Wil je meer geven? Dan verhoog je het bedrag gewoon.</p>
+      <p class="hint" id="bedraghint">Wil je meer geven? Graag! Je kan het bedrag vrij aanpassen.</p>
       <p class="melding" id="bedragfout"></p>
 
       <button type="submit" class="knop" id="knop">Aanmelden en betalen</button>
@@ -144,7 +144,7 @@ function zetOptie(v, nieuwBedrag){
   if (!gezin) velden.forEach((el, i) => { if (i > 0) el.remove(); });
   if (nieuwBedrag) bedrag.value = o.start;
   bedrag.min = o.min;
-  $('bedraghint').textContent = v === '3' ? 'Kies zelf hoeveel je geeft.' : 'Wil je meer geven? Dan verhoog je het bedrag gewoon.';
+  $('bedraghint').textContent = v === '3' ? 'Kies zelf hoeveel je geeft.' : 'Wil je meer geven? Graag! Je kan het bedrag vrij aanpassen.';
   knopTekst(); $('bedragfout').classList.remove('aan'); bedrag.classList.remove('fout');
 }
 
