@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nieuwjaarsduik voor Senegal · Aanmelden en betalen</title>
+<meta name="description" content="Vrijdag 1 januari 2027, 13:00 uur, De Oude Tol in Oud-Beijerland. Meld je aan en betaal direct.">
+<meta property="og:title" content="Nieuwjaarsduik voor Senegal">
+<meta property="og:description" content="Vrijdag 1 januari 2027, 13:00 uur, De Oude Tol in Oud-Beijerland. Duik mee of sponsor het Beersheba-project.">
+<meta property="og:image" content="https://nieuwjaarsduikvoorsenegal.github.io/cartoon.jpg">
+<meta property="og:url" content="https://nieuwjaarsduikvoorsenegal.github.io/">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0c2a3a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--navy:#0c2a3a;--ijs:#eaf1f5;--inkt:#14232c;--grijs:#56656e;--lijn:#d3dee4;--groen:#00853f;--geel:#f6b800;--rood:#d7261e;--fout:#c0271e}
+html{-webkit-text-size-adjust:100%}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:var(--inkt);background:var(--ijs);line-height:1.45}
+.wrap{max-width:560px;margin:0 auto;background:#fff;min-height:100vh}
+.beeld{display:block;width:100%;aspect-ratio:1400/691;object-fit:cover;background:#cfe0ea}
+.kop{background:var(--navy);color:#fff;padding:20px 22px 22px}
+.kicker{font-weight:700;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#bcd3de;display:flex;align-items:center;gap:10px}
+.kicker i{width:30px;height:5px;background:linear-gradient(90deg,var(--groen) 0 33.3%,var(--geel) 33.3% 66.6%,var(--rood) 66.6%)}
+h1{font-family:"Bricolage Grotesque",Inter,sans-serif;font-weight:800;font-size:clamp(34px,10vw,46px);line-height:.95;letter-spacing:-.025em;margin-top:10px}
+h1 span{display:block;color:var(--geel)}
+.feiten{display:grid;grid-template-columns:auto auto 1fr;gap:0;margin-top:18px;border-top:1px solid rgba(255,255,255,.18);padding-top:12px}
+.feiten div{padding:0 12px;border-left:1px solid rgba(255,255,255,.18)}
+.feiten div:first-child{padding-left:0;border-left:0}
+.feiten small{display:block;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#8fb2c2;font-weight:600}
+.feiten b{display:block;font-size:14.5px;font-weight:700;margin-top:2px}
+.vlag{display:flex;height:5px}.vlag i{flex:1}.vlag i:nth-child(1){background:var(--groen)}.vlag i:nth-child(2){background:var(--geel)}.vlag i:nth-child(3){background:var(--rood)}
+main{padding:22px 22px 28px}
+.intro{font-size:15.5px;color:var(--inkt)}
+h2{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--grijs);font-weight:700;margin:26px 0 10px}
+.keuzes{display:grid;gap:10px}
+.keuze{position:relative;display:grid;grid-template-columns:22px 1fr auto;gap:12px;align-items:center;border:1.5px solid var(--lijn);border-radius:10px;padding:14px 16px;cursor:pointer;transition:border-color .15s,background .15s}
+.keuze input{position:absolute;opacity:0;pointer-events:none}
+.keuze .rondje{width:22px;height:22px;border-radius:50%;border:2px solid var(--lijn);display:grid;place-items:center}
+.keuze .rondje::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--navy);transform:scale(0);transition:transform .15s}
+.keuze b{display:block;font-size:16px}
+.keuze small{display:block;font-size:13.5px;color:var(--grijs);margin-top:1px}
+.keuze .prijs{font-family:"Bricolage Grotesque",Inter,sans-serif;font-weight:800;font-size:22px;color:var(--navy);white-space:nowrap}
+.keuze:has(input:checked){border-color:var(--navy);background:#f3f7f9}
+.keuze:has(input:checked) .rondje{border-color:var(--navy)}
+.keuze:has(input:checked) .rondje::after{transform:scale(1)}
+.keuze:has(input:focus-visible){outline:3px solid var(--geel);outline-offset:2px}
+label.veld{display:block;font-weight:600;font-size:14.5px;margin-bottom:6px}
+.namen{display:grid;gap:8px}
+input[type=text],input[type=number]{width:100%;font:inherit;font-size:16px;padding:13px 14px;border:1.5px solid var(--lijn);border-radius:10px;color:var(--inkt);background:#fff;-moz-appearance:textfield}
+input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+input:focus{outline:none;border-color:var(--navy)}
+input.fout{border-color:var(--fout)}
+.erbij{margin-top:8px;background:none;border:0;font:inherit;font-size:14.5px;font-weight:600;color:var(--navy);text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:4px 0}
+.bedrag{position:relative}
+.bedrag span{position:absolute;left:14px;top:50%;transform:translateY(-50%);font-weight:700;color:var(--grijs)}
+.bedrag input{padding-left:32px;font-weight:700}
+.hint{font-size:13px;color:var(--grijs);margin-top:6px}
+.melding{font-size:13.5px;color:var(--fout);margin-top:6px;display:none}
+.melding.aan{display:block}
+.knop{display:block;width:100%;margin-top:24px;font:inherit;font-weight:700;font-size:17px;padding:16px;border:0;border-radius:10px;background:var(--geel);color:var(--navy);cursor:pointer}
+.knop:active{transform:translateY(1px)}
+.klein{font-size:13px;color:var(--grijs);margin-top:10px;text-align:center}
+.info{margin-top:26px;padding:14px 16px;border-radius:10px;background:var(--ijs);font-size:14.5px}
+.info b{color:var(--navy)}
+footer{padding:0 22px 26px;font-size:13px;color:var(--grijs)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <img class="beeld" src="cartoon.jpg" alt="Arjan, Rens, Bent, Finn en Max lachend in het koude water met mutsen in groen, rood en geel">
+  <header class="kop">
+    <div class="kicker"><i></i>Duik mee voor Senegal</div>
+    <h1>Nieuwjaarsduik<span>voor Senegal</span></h1>
+    <div class="feiten">
+      <div><small>Wanneer</small><b>Vr 1 januari</b></div>
+      <div><small>Start</small><b>13:00 uur</b></div>
+      <div><small>Waar</small><b>De Oude Tol</b></div>
+    </div>
+  </header>
+  <div class="vlag"><i></i><i></i><i></i></div>
+
+  <main>
+    <p class="intro">Wij, Arjan, Rens, Bent, Finn en Max, gaan in maart met een groep van 25 man naar het Beersheba-project in Senegal. Daarvoor halen we <b>€&nbsp;20.000</b> op, en daarom springen we op nieuwjaarsdag het ijskoude water in. Meld je hieronder aan, dan betaal je meteen.</p>
+
+    <form id="form" novalidate>
+      <h2>1. Hoe doe je mee?</h2>
+      <div class="keuzes">
+        <label class="keuze"><input type="radio" name="optie" value="1" checked><span class="rondje"></span><span><b>Ik duik mee</b><small>Met een muts naar keuze</small></span><span class="prijs">€ 15</span></label>
+        <label class="keuze"><input type="radio" name="optie" value="2"><span class="rondje"></span><span><b>We duiken met het hele gezin</b><small>Iedereen krijgt een muts</small></span><span class="prijs">€ 50</span></label>
+        <label class="keuze"><input type="radio" name="optie" value="3"><span class="rondje"></span><span><b>Ik duik niet mee, maar sponsor wel</b><small>Elk bedrag helpt</small></span><span class="prijs">Jij kiest</span></label>
+      </div>
+
+      <h2 id="namenkop">2. Wie duikt er?</h2>
+      <label class="veld" id="namenlabel" for="naam1">Je naam</label>
+      <div class="namen" id="namen"><input type="text" id="naam1" autocomplete="name" placeholder="Voor- en achternaam"></div>
+      <button type="button" class="erbij" id="erbij" hidden>+ Nog iemand toevoegen</button>
+      <p class="melding" id="naamfout">Vul je naam in, dan weten we wie er komt.</p>
+
+      <h2>3. Bedrag</h2>
+      <div class="bedrag"><span>€</span><input type="number" id="bedrag" inputmode="decimal" min="1" step="1" value="15" aria-label="Bedrag in euro"></div>
+      <p class="hint" id="bedraghint">Wil je meer geven? Dan verhoog je het bedrag gewoon.</p>
+      <p class="melding" id="bedragfout"></p>
+
+      <button type="submit" class="knop" id="knop">Aanmelden en betalen</button>
+      <p class="klein">Je gaat naar de betaalpagina van bunq. Betalen kan met iDEAL bij elke bank, en zodra je betaald hebt ben je aangemeld.</p>
+    </form>
+
+    <div class="info">Na afloop staat er <b>warme chocomel</b> klaar. Neem een handdoek mee!<br>De Oude Tol, Randweg 35, Oud-Beijerland</div>
+  </main>
+  <footer>Elke euro gaat naar het Beersheba-project in Senegal.</footer>
+</div>
+
+<script>
+const BUNQ = 'https://bunq.me/ReisNaarSenegal2027';
+const OPTIES = {
+  1: {min: 15, start: 15, label: 'Duik', namen: 'Je naam', kop: '2. Wie duikt er?', fout: 'Vul je naam in, dan weten we wie er komt.'},
+  2: {min: 50, start: 50, label: 'Gezin', namen: 'Namen van iedereen die duikt', kop: '2. Wie duiken er?', fout: 'Vul minstens één naam in, dan weten we wie er komen.'},
+  3: {min: 1, start: 25, label: 'Sponsor', namen: 'Je naam', kop: '2. Wie sponsort er?', fout: 'Vul je naam in, dan weten we van wie de gift komt.'}
+};
+const $ = id => document.getElementById(id);
+const form = $('form'), namen = $('namen'), bedrag = $('bedrag');
+
+function huidig(){ return OPTIES[form.optie.value]; }
+
+function naamveld(i){
+  const el = document.createElement('input');
+  el.type = 'text'; el.placeholder = i === 1 ? 'Voor- en achternaam' : 'Naam'; el.id = 'naam' + i;
+  return el;
+}
+
+function zetOptie(v, nieuwBedrag){
+  const o = OPTIES[v];
+  form.optie.value = v;
+  $('namenkop').textContent = o.kop;
+  $('namenlabel').textContent = o.namen;
+  $('naamfout').textContent = o.fout;
+  const gezin = v === '2';
+  $('erbij').hidden = !gezin;
+  // gezin: begin met twee velden, anders één
+  const velden = namen.querySelectorAll('input');
+  if (gezin && velden.length < 2) namen.appendChild(naamveld(2));
+  if (!gezin) velden.forEach((el, i) => { if (i > 0) el.remove(); });
+  if (nieuwBedrag) bedrag.value = o.start;
+  bedrag.min = o.min;
+  $('bedraghint').textContent = v === '3' ? 'Kies zelf hoeveel je geeft.' : 'Wil je meer geven? Dan verhoog je het bedrag gewoon.';
+  knopTekst(); $('bedragfout').classList.remove('aan'); bedrag.classList.remove('fout');
+}
+
+function knopTekst(){
+  const b = Math.round(Number(bedrag.value));
+  $('knop').textContent = b > 0 ? `Aanmelden en € ${b} betalen` : 'Aanmelden en betalen';
+}
+
+form.addEventListener('change', e => { if (e.target.name === 'optie') zetOptie(e.target.value, true); });
+bedrag.addEventListener('input', knopTekst);
+$('erbij').addEventListener('click', () => {
+  const el = naamveld(namen.querySelectorAll('input').length + 1);
+  namen.appendChild(el); el.focus();
+});
+
+form.addEventListener('submit', e => {
+  e.preventDefault();
+  const o = huidig();
+  const lijst = [...namen.querySelectorAll('input')].map(el => el.value.trim().replace(/\s+/g, ' ')).filter(Boolean);
+  const b = Math.round(Number(bedrag.value));
+  let ok = true;
+  namen.querySelector('input').classList.toggle('fout', !lijst.length);
+  $('naamfout').classList.toggle('aan', !lijst.length);
+  if (!lijst.length) ok = false;
+  if (!(b >= o.min)) {
+    $('bedragfout').textContent = `Het bedrag is minimaal € ${o.min}.`;
+    $('bedragfout').classList.add('aan'); bedrag.classList.add('fout'); ok = false;
+  } else { $('bedragfout').classList.remove('aan'); bedrag.classList.remove('fout'); }
+  if (!ok) return;
+  let omschrijving = form.optie.value === '2'
+    ? `Gezin (${lijst.length}): ${lijst.join(', ')}`
+    : `${o.label}: ${lijst[0]}`;
+  if (omschrijving.length > 140) omschrijving = omschrijving.slice(0, 139) + '…';
+  location.href = `${BUNQ}/${b}/${encodeURIComponent(omschrijving)}`;
+});
+
+// optie uit de link van de QR-code: ?optie=1, 2 of 3
+const p = new URLSearchParams(location.search).get('optie');
+zetOptie(OPTIES[p] ? p : '1', true);
+</script>
+</body>
+</html>
