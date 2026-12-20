@@ -114,6 +114,8 @@ footer{padding:0 22px 26px;font-size:13px;color:var(--grijs)}
 
 <script>
 const BUNQ = 'https://bunq.me/ReisNaarSenegal2027';
+const LIJST = 'https://docs.google.com/forms/d/e/1FAIpQLSeAPUauigKwDc826isUfIJZB_BueRkVOKzpJP5Xo2uJ9lPPlg/formResponse';
+const VELD = {optie: 'entry.1235188496', namen: 'entry.1519939383', aantal: 'entry.1016451105', bedrag: 'entry.584784517'};
 const OPTIES = {
   1: {min: 15, start: 15, label: 'Duik', namen: 'Je naam', kop: '2. Wie duikt er?', fout: 'Vul je naam in, dan weten we wie er komt.'},
   2: {min: 50, start: 50, label: 'Gezin', namen: 'Namen van iedereen die duikt', kop: '2. Wie duiken er?', fout: 'Vul minstens één naam in, dan weten we wie er komen.'},
@@ -178,7 +180,19 @@ form.addEventListener('submit', e => {
     ? `Gezin (${lijst.length}): ${lijst.join(', ')}`
     : `${o.label}: ${lijst[0]}`;
   if (omschrijving.length > 140) omschrijving = omschrijving.slice(0, 139) + '…';
-  location.href = `${BUNQ}/${b}/${encodeURIComponent(omschrijving)}`;
+  // aanmelding naar de deelnemerslijst (Google Formulier met Sheet erachter)
+  const v = form.optie.value;
+  const gegevens = new URLSearchParams({
+    [VELD.optie]: o.label,
+    [VELD.namen]: lijst.join(', '),
+    [VELD.aantal]: v === '1' ? 1 : v === '2' ? lijst.length : 0,
+    [VELD.bedrag]: b
+  });
+  let verstuurd = false;
+  try { verstuurd = navigator.sendBeacon(LIJST, gegevens); } catch (_) {}
+  if (!verstuurd) { try { fetch(LIJST, {method: 'POST', mode: 'no-cors', keepalive: true, body: gegevens}); } catch (_) {} }
+  $('knop').disabled = true; $('knop').textContent = 'Even geduld…';
+  setTimeout(() => { location.href = `${BUNQ}/${b}/${encodeURIComponent(omschrijving)}`; }, 400);
 });
 
 // optie uit de link van de QR-code: ?optie=1, 2 of 3
